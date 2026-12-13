@@ -317,7 +317,7 @@ main =
         , subscriptions =
             \_ ->
                 Sub.batch
-                    [ Browser.Events.onKeyUp keyDecoder
+                    [ Browser.Events.onKeyDown keyDecoder
                     , Time.every 1000 Tick
                     ]
         }
