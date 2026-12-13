@@ -22,7 +22,21 @@ The included pipeline include three steps:
 - A build step that compiles the code and optimizes/minimizes it
 - A publishing step that publishes it to Github pages
 
+## Development
+
+```sh
+npm install       # install the toolchain
+npm run dev       # start the Vite dev server
+npm test          # run the Elm tests
+npm run review    # run elm-review
+npm run build     # build a minified app into dist/
+```
+
+The app starts in `main.js`, which imports `src/Main.elm` and passes flags and ports to it. The service worker and the web app manifest come from `vite-plugin-pwa`.
+
 ## Keeping a template created repo up to date
+
+Run this once in the repo you made from the template:
 
 ```sh
 
@@ -31,6 +45,15 @@ git fetch upstream
 git config rerere.enabled true    # remembers conflict resolutions between merge
 
 # First merge needs --allow-unrelated-histories to allow merging the two repos together
-git merge upstream
+git merge upstream/main --allow-unrelated-histories
 
 ```
+
+Run this each time you want the newest template changes:
+
+```sh
+git fetch upstream
+git merge upstream/main
+```
+
+Fix the conflicts once, and `rerere` reuses the same fixes on later merges.
